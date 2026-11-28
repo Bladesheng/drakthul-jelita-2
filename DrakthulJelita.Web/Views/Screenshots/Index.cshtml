@@ -21,29 +21,25 @@
     }
 
     <div class="flex flex-col gap-6">
-        <div class="flex justify-between items-center">
-            <label class="input">
+        <div class="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
+            <label class="input w-full sm:w-auto">
                 <span class="icon-[heroicons--magnifying-glass]"></span>
                 <input type="search" id="search" placeholder="Search for names..."/>
             </label>
 
-            <div>
+            <div class="flex flex-wrap gap-x-2">
                 <span>
                     @Model.Screenshots.Values.Sum(screenshots => screenshots.Count) screenshots
                 </span>
 
-                (
-                <span class="inline-flex gap-2">
-                    @foreach (var (_, classScreenshots) in Model.Screenshots.OrderByDescending(e => e.Value.Count))
-                    {
-                        var classColor = classScreenshots.FirstOrDefault()?.WowClassColor;
+                @foreach (var (index, (_, classScreenshots)) in Model.Screenshots.OrderByDescending(e => e.Value.Count).Index())
+                {
+                    var classColor = classScreenshots.FirstOrDefault()?.WowClassColor;
+                    var isFirst = index == 0;
+                    var isLast = index == Model.Screenshots.Count - 1;
 
-                        <span style="color: @classColor">
-                            @classScreenshots.Count
-                        </span>
-                    }
-                </span>
-                )
+                    <span class="whitespace-nowrap">@(isFirst ? "(" : "")<span style="color: @classColor">@classScreenshots.Count</span>@(isLast ? ")" : "")</span>
+                }
             </div>
         </div>
 
